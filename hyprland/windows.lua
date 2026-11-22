@@ -199,8 +199,9 @@ end
 tag_game({ class = "steam_app_.*|gamescope|steam_proton|retroarch" })
 tag_game({ xdg_tag = "proton-game" })
 
--- Shared options applied to every game window rule.
-local game_opts = {
+hl.window_rule({
+    name         = "game-rule",
+    match        = { tag = "game" },
     content      = "game",
     center       = true,
     immediate    = true,
@@ -208,21 +209,22 @@ local game_opts = {
     float        = true,
     opacity      = "2 2",
     idle_inhibit = "always",
-}
-
+})
 hl.window_rule({
-    name  = "game-rule",
-    match = { tag = "game" },
-    table.unpack(game_opts),
-    border_size     = 0,
-    rounding        = 0,
-    decorate        = false,
-    force_rgbx      = true,
+    name = "game-rule-fullscreen",
+    match = {
+        tag = "game",
+        fullscreen = true,
+    },
+    border_size = 0,
+    rounding = 0,
+    decorate = false,
+    force_rgbx = true,
     sync_fullscreen = true,
-    no_anim         = true,
-    no_dim          = true,
-    no_max_size     = true,
-    no_shadow       = true,
+    no_anim = true,
+    no_dim = true,
+    no_max_size = true,
+    no_shadow = true,
     persistent_size = true,
     focus_on_activate = true,
 })
