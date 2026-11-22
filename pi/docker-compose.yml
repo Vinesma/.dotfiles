@@ -25,8 +25,36 @@ services:
         target: /home/node/.pi/agent
     networks:
       - pi-isolated
+      - mcp-net
+
+  pi-loose:
+    image: pi-sandbox
+    user: "1000:1000"
+    stdin_open: true
+    tty: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    environment:
+      HOME: /home/node
+    volumes:
+      - type: bind
+        source: ${PWD:?Run Compose from the project directory}
+        target: /workspace
+      - type: bind
+        source: ${HOME}/.pi/agent
+        target: /home/node/.pi/agent
+    networks:
+      - default
+      - mcp-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 networks:
+  default:
+    driver: bridge
   pi-isolated:
     driver: bridge
     internal: true
@@ -34,3 +62,6 @@ networks:
       config:
         - subnet: 172.30.0.0/24
           gateway: 172.30.0.1
+  mcp-net:
+    external: true
+    name: mcp-net
