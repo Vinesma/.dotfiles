@@ -12,8 +12,6 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 256
-    extra_hosts:
-      - "host.docker.internal:172.30.0.1"
     environment:
       HOME: /home/node
     volumes:
@@ -25,7 +23,9 @@ services:
         target: /home/node/.pi/agent
     networks:
       - pi-isolated
-      - mcp-net
+      - mcp-internal
+    extra_hosts:
+      - "host.docker.internal:172.30.0.1"
 
   pi-loose:
     image: pi-sandbox
@@ -48,9 +48,7 @@ services:
         target: /home/node/.pi/agent
     networks:
       - default
-      - mcp-net
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - mcp-internal
 
 networks:
   default:
@@ -65,3 +63,6 @@ networks:
   mcp-net:
     external: true
     name: mcp-net
+  mcp-internal:
+    name: mcp-internal
+    external: true
