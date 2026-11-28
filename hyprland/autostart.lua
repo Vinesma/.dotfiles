@@ -4,6 +4,10 @@
 require("globals")
 require("colors")
 
+local function sleep_cmd(seconds, cmd)
+    return "sleep " .. seconds .. "s && " .. cmd
+end
+
 -- See https://wiki.hypr.land/configuring/core/autostart
 
 hl.on("hyprland.start", function()
@@ -27,11 +31,11 @@ hl.on("hyprland.start", function()
         "gammastep-indicator -m wayland",
         "wl-paste --watch cliphist store",
 
-        Browser,
+        sleep_cmd("3", Browser),
         "qbittorrent",
         "nicotine",
         "flatpak run md.obsidian.Obsidian",
-        "sleep 8s && steam",
+        sleep_cmd("8", "steam"),
     }
 
     for i = 1, #autostartApps do
