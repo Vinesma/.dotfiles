@@ -238,10 +238,6 @@ music-info() {
 }
 
 ai() {
-    docker compose -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi-loose
-}
-
-ai-isolated() {
     docker compose -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi
 }
 
