@@ -34,7 +34,7 @@ hl.on("hyprland.start", function()
 
         sleep_cmd("3", Browser),
         "qbittorrent",
-        "nicotine",
+        "nicotine -s",
         "flatpak run md.obsidian.Obsidian",
         sleep_cmd("8", "steam"),
     }
