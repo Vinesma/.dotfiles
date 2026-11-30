@@ -12,7 +12,7 @@ MediaControlScript = "~/.dotfiles/scripts/media-control.sh"
 -- Primary/Secondary below are just positional indices into this table.
 Monitors = {
     {
-        name  = "DP-2",
+        name  = "DP-1",
         mode  = "1920x1080@120",
         position = "0x0",
         scale = "1",
