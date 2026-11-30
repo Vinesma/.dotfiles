@@ -196,7 +196,7 @@ local function tag_game(match)
     hl.window_rule({ match = match, tag = "+game" })
 end
 
-tag_game({ class = "steam_app_.*|gamescope|steam_proton|retroarch" })
+tag_game({ class = "steam_app_.*|gamescope|steam_proton|retroarch|game.exe" })
 tag_game({ xdg_tag = "proton-game" })
 
 hl.window_rule({
