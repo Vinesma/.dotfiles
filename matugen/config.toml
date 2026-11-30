@@ -80,3 +80,7 @@ output_path = '~/.cache/matugen/vscode-colors.json'
 [templates.zathura]
 input_path = '~/.dotfiles/matugen/templates/zathura'
 output_path = '~/.config/zathura/zathura-colors'
+
+[templates.hyprlock]
+input_path = '~/.dotfiles/matugen/templates/hyprlock.conf'
+output_path = '~/.config/hypr/hyprlock.conf'

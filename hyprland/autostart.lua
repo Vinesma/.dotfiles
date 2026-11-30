@@ -27,6 +27,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
     local autostartApps = {
+        "hypridle",
         "fcitx",
         "gammastep-indicator -m wayland",
         "wl-paste --watch cliphist store",
