@@ -238,6 +238,6 @@ music-info() {
 }
 
 ai() {
-    docker compose -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi
+    docker compose --env-file ~/.dotfiles/pi/pi.env -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi
 }
 

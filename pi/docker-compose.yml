@@ -14,6 +14,7 @@ services:
     pids_limit: 256
     environment:
       HOME: /home/node
+      LLAMA_API_KEY: ${LLAMA_API_KEY:?Set LLAMA_API_KEY in the environment file}
     volumes:
       - type: bind
         source: ${PWD:?Run Compose from the project directory}
