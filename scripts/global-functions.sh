@@ -238,6 +238,17 @@ music-info() {
 }
 
 ai() {
-    docker compose --env-file ~/.dotfiles/pi/pi.env -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi
+    if git -C ~/.pi switch master; then
+        docker compose --env-file ~/.dotfiles/pi/pi.env -f ~/.dotfiles/pi/docker-compose.yml run --rm -w /workspace pi
+    fi
+}
+
+ai-local() {
+    if git -C ~/.pi switch bare-metal; then
+        local llama_key
+        llama_key="$(grep LLAMA_API_KEY ~/.dotfiles/pi/pi.env | cut -d '=' -f2)"
+        export LLAMA_API_KEY="$llama_key"
+        pi
+    fi
 }
 
